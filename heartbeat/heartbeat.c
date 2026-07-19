@@ -2,8 +2,6 @@
 #include "pico/stdlib.h"
 #include "hardware/gpio.h"
 
-
-
 void Heartbeat_Init(void) {
     gpio_init(PIN_HEARTBEAT);
     gpio_set_dir(PIN_HEARTBEAT, GPIO_OUT);
@@ -33,4 +31,10 @@ void Heartbeat_BlinkCode(uint8_t code) {
     }
 
     sleep_ms(800);
+}
+
+void Heartbeat_Freeze(uint8_t code) {
+    while (true) {
+        Heartbeat_BlinkCode(code);
+    }
 }
